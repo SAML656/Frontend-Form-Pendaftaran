@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Pendaftaran - Registrasi Akun</title>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Main Registration Container -->
+    <div class="form-container">
+      <!-- Header Section -->
+      <header class="form-header">
+        <span class="sub-title">REGISTRASI AKUN</span>
+        <h1>Form Pendaftaran</h1>
+        <p>Isi formulir berikut untuk membuat akun baru.</p>
+      </header>
+
+      <!-- Main Form Body -->
+      <form
+        action="#"
+        method="POST"
+        class="form-body"
+        onsubmit="
+          event.preventDefault();
+          showCustomAlert();
+        "
+      >
+        <!-- Personal Information -->
+        <div class="form-group">
+          <label for="nama">Nama Lengkap <span class="required">*</span></label>
+          <input
+            type="text"
+            id="nama"
+            name="nama"
+            placeholder="Masukkan nama lengkap Anda"
+            required
+          />
+        </div>
+
+        <!-- Double Column: Date of Birth & Location -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ttl"
+              >Tanggal Lahir <span class="required">*</span></label
+            >
+            <input type="date" id="ttl" name="ttl" required />
+          </div>
+          <div class="form-group">
+            <label for="domisili"
+              >Domisili <span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="domisili"
+              name="domisili"
+              placeholder="Kota / Kabupaten"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- Security & Contact -->
+        <div class="form-group">
+          <label for="password">Password <span class="required">*</span></label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Buat password Anda"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email"
+            >Alamat Email <span class="required">*</span></label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="contoh@email.com"
+            required
+          />
+        </div>
+
+        <!-- Radio Selection: Gender -->
+        <div class="form-group">
+          <label>Jenis Kelamin <span class="required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-item">
+              <input type="radio" name="jk" value="Laki-laki" required />
+              Laki-laki
+            </label>
+            <label class="radio-item">
+              <input type="radio" name="jk" value="Perempuan" /> Perempuan
+            </label>
+          </div>
+        </div>
+
+        <!-- Checkbox Selection: Social Media -->
+        <div class="form-group">
+          <label>Media Sosial yang Dimiliki</label>
+          <div class="checkbox-group">
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="Instagram" />
+              Instagram</label
+            >
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="Facebook" />
+              Facebook</label
+            >
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="Twitter/X" /> X /
+              Twitter</label
+            >
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="TikTok" />
+              TikTok</label
+            >
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="YouTube" />
+              YouTube</label
+            >
+            <label class="checkbox-item"
+              ><input type="checkbox" name="medsos[]" value="LinkedIn" />
+              LinkedIn</label
+            >
+          </div>
+        </div>
+
+        <!-- Navigation / Submission Buttons -->
+        <div class="button-group">
+          <button type="reset" class="btn-reset">
+            <span class="icon">↺</span> Reset
+          </button>
+          <button type="submit" class="btn-submit">
+            Submit <span class="icon">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Custom Pop-up Alert Modal -->
+    <div id="customModal" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">This page says</div>
+        <div class="modal-body">Pendaftaran berhasil dikirim! ✓</div>
+        <div class="modal-footer">
+          <button class="modal-btn" onclick="closeCustomAlert()">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interface Logic -->
+    <script>
+      /**
+       * Displays the custom Chrome-style alert box
+       */
+      function showCustomAlert() {
+        document.getElementById("customModal").style.display = "flex";
+      }
+
+      /**
+       * Closes the custom alert box and resets the form
+       */
+      function closeCustomAlert() {
+        document.getElementById("customModal").style.display = "none";
+        document.querySelector(".form-body").reset();
+      }
+    </script>
+  </body>
+</html>
